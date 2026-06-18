@@ -1,0 +1,5 @@
+video/node_modules/
+video/.agents/
+video/skills-lock.json
+~$*.md
+*.tmp
