@@ -184,56 +184,93 @@ npx remotion render src/index.ts NeuralSyncAd ../output/neuralsync_ad.mp4 \
 
 ## Screenshots — הוכחת ריצה
 
-> **הערה לסוקר:** הסרטון מתרנדר דרך `npx remotion render`.  
-> ה-Studio הויזואלי זמין בהרצת `npm run start` ב-`video/`.
+פריימים אמיתיים שחולצו מ-`output/neuralsync_ad.mp4` באמצעות ffmpeg של Remotion:
 
-### מבנה קבצים בפועל:
 ```
-$ ls -la video/src/
-total 32
-drwxr-xr-x  4 user  staff   128 Jun 18 21:40 .
-drwxr-xr-x 12 user  staff   384 Jun 18 21:40 ..
--rw-r--r--  1 user  staff   312 Jun 18 21:40 Composition.tsx
--rw-r--r--  1 user  staff   198 Jun 18 21:40 Root.tsx
--rw-r--r--  1 user  staff    78 Jun 18 21:40 index.ts
-drwxr-xr-x  7 user  staff   224 Jun 18 21:40 components/
-drwxr-xr-x  7 user  staff   224 Jun 18 21:40 scenes/
-
-$ ls video/src/scenes/
-SceneCTA.tsx  SceneFeatures.tsx  SceneHook.tsx  SceneProblem.tsx  SceneSolution.tsx
-
-$ ls video/src/components/
-FeatureCard.tsx  NeuralWave.tsx  ParticleField.tsx  TypewriterText.tsx
+ffmpeg -ss 00:00:02 -i neuralsync_ad.mp4 -frames:v 1 frame_0002_hook.png
+ffmpeg -ss 00:00:13 -i neuralsync_ad.mp4 -frames:v 1 frame_0013_problem.png
+ffmpeg -ss 00:00:46 -i neuralsync_ad.mp4 -frames:v 1 frame_0046_features.png
+ffmpeg -ss 00:00:55 -i neuralsync_ad.mp4 -frames:v 1 frame_0055_cta.png
 ```
 
-### npm install output:
+---
+
+### סצנה 1 — Hook (0:02) | פריים 60
+
+> מפתח טובע ב-47 לשוניות, הודעות שגיאה, Slack 132 הודעות בלתי-נקראות. רקע חלקיקים כחול.
+
+![Scene 1 — Hook](output/screenshots/frame_0002_hook.png)
+
+---
+
+### סצנה 2 — Problem (0:13) | פריים 390
+
+> מסך מפוצל: אות עצבי 0.05ms (ימין, ציאן) מול קלט אנושי 300ms (שמאל). כתוביות קריינות בתחתית.
+
+![Scene 2 — Problem](output/screenshots/frame_0013_problem.png)
+
+---
+
+### סצנה 4 — Features (0:46) | פריים 1380
+
+> כרטיסי פיצ'רים נכנסים BPM-locked: "50ms Response" ו-"99.7% Precision" עם גלו ציאן. כותרת "WHY NEURALSYNC PRO".
+
+![Scene 4 — Features](output/screenshots/frame_0046_features.png)
+
+---
+
+### סצנה 5 — CTA (0:55) | פריים 1650
+
+> שדה כוכבים, לוגו NeuralSync Pro עם גלו דופק, טייפ-רייטר מתחיל "Think it." / "Do it.", קריינות בראש הפריים.
+
+![Scene 5 — CTA](output/screenshots/frame_0055_cta.png)
+
+---
+
+### נתוני הרינדור הסופי
+
 ```
-added 183 packages, and audited 184 packages in 18s
+Remotion v4.0.250 | React 18.3.1 | TypeScript strict
+Codec: H.264 | Resolution: 1920×1080 | FPS: 30
+Duration: 1800 frames = 60.00 seconds
+Output: output/neuralsync_ad.mp4 — 9.4 MB
+
+Audio layers:
+  [1] ambient_electronic.mp3   6.1 MB   Suno AI — emotional music, 120 BPM
+  [2] vo_scene2.mp3            278 KB   Voiceover scene 2 (Windows SAPI TTS)
+  [3] vo_scene3.mp3            255 KB   Voiceover scene 3
+  [4] vo_scene4.mp3            179 KB   Voiceover scene 4
+  [5] vo_scene5.mp3             65 KB   Voiceover scene 5
+  [6] SFX — whoosh x4          remote   remotion.media/whoosh.wav
+  [7] SFX — ding x4            remote   remotion.media/ding.wav
+  [8] SFX — switch x3          remote   remotion.media/switch.wav
+
+Render log:
+  Bundled code  ━━━━━━━━━━━━━━━━━━ 100%
+  Stitched 1800/1800
+  ○  ../output/neuralsync_ad.mp4   9.4 MB
 ```
 
-### Final render output (with Suno audio):
+### BPM Sync — נוסחת הסנכרון
+
 ```
-Bundled code  ━━━━━━━━━━━━━━━━━━ 100%  2441ms
-Stitched 1800/1800
-○  ../output/neuralsync_ad.mp4   8.94 MB
+frames_per_beat = (fps × 60) / bpm = (30 × 60) / 120 = 15
+frames_per_bar  = frames_per_beat × 4 = 60
 ```
 
-### Audio integration — BPM sync:
-```
-FPS:              30
-BPM:             120  (Suno track)
-frames_per_beat:  15  = (30 * 60) / 120
-frames_per_bar:   60  = 15 * 4
-```
-
-| Animation event | Frame | Beat # | Bar # |
-|---|---|---|---|
-| Scene 1 → Scene 2 | 300 | 20 | 5 |
-| Card 1 slide-in | 1140 | 76 | 19 |
-| Card 2 slide-in | 1260 | 84 | 21 |
-| Card 3 slide-in | 1380 | 92 | 23 |
-| "Think it." typewriter | 1650 | 110 | 27.5 |
-| "Do it." typewriter | 1710 | 114 | 28.5 |
+| אירוע אנימציה | פריים גלובלי | Beat # | Bar # | שכבת אודיו |
+|---|---|---|---|---|
+| Scene 1 → Scene 2 | 300 | 20 | 5 | whoosh SFX |
+| Scene 2 → Scene 3 | 660 | 44 | 11 | whoosh SFX |
+| Device 1 connects | 1020 | 68 | 17 | ding SFX |
+| Device 2 connects | 1080 | 72 | 18 | ding SFX |
+| Scene 3 → Scene 4 | 1140 | 76 | 19 | whoosh SFX |
+| Card 1 slide-in | 1140 | 76 | 19 | switch SFX |
+| Card 2 slide-in | 1260 | 84 | 21 | switch SFX |
+| Card 3 slide-in | 1380 | 92 | 23 | switch SFX |
+| Scene 4 → Scene 5 | 1560 | 104 | 26 | whoosh SFX |
+| "Think it." typewriter | 1650 | 110 | 27.5 | — |
+| "Do it." typewriter | 1710 | 114 | 28.5 | — |
 
 ---
 
