@@ -1,0 +1,26 @@
+{
+  "name": "neuralsync-pro-ad",
+  "version": "1.0.0",
+  "description": "NeuralSync Pro 60-second launch video — biu-he01 Assignment 06",
+  "scripts": {
+    "start": "npx remotion studio",
+    "build": "npx remotion render src/index.ts NeuralSyncAd ../output/neuralsync_ad.mp4",
+    "render": "npx remotion render src/index.ts NeuralSyncAd ../output/neuralsync_ad.mp4",
+    "preview": "npx remotion studio"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.250",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.250",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.1",
+    "@types/react-dom": "18.3.1",
+    "typescript": "5.4.5"
+  },
+  "remotion": {
+    "entryPoint": "src/index.ts"
+  }
+}

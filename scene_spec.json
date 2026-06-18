@@ -1,0 +1,333 @@
+{
+  "meta": {
+    "title": "NeuralSync Pro — 60-Second Launch Ad",
+    "group": "biu-he01",
+    "assignment": "06",
+    "date": "2026-06-18",
+    "totalFrames": 1800,
+    "fps": 30,
+    "durationSeconds": 60,
+    "width": 1920,
+    "height": 1080,
+    "format": "16:9"
+  },
+  "palette": {
+    "background": "#0A0E27",
+    "primary": "#00D4FF",
+    "secondary": "#FFFFFF",
+    "accent": "#0057FF",
+    "cardBg": "#111827",
+    "danger": "#FF3B3B"
+  },
+  "typography": {
+    "headingFont": "Space Grotesk",
+    "headingWeight": 700,
+    "bodyFont": "Space Grotesk",
+    "bodyWeight": 400
+  },
+  "audio": {
+    "backgroundMusic": {
+      "src": "./public/audio/ambient_electronic.mp3",
+      "volume": 0.4,
+      "startFrame": 0,
+      "endFrame": 1800
+    },
+    "voiceover": {
+      "src": "./public/audio/voiceover.mp3",
+      "volume": 1.0,
+      "startFrame": 0
+    },
+    "sfx": {
+      "neuralPing": {
+        "src": "./public/audio/neural_ping.mp3",
+        "volume": 0.8,
+        "triggerFrames": [660, 720, 780, 840]
+      },
+      "transition": {
+        "src": "./public/audio/whoosh.mp3",
+        "volume": 0.7,
+        "triggerFrames": [299, 659, 1139, 1559]
+      }
+    }
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "name": "Scene 1 — Hook",
+      "startFrame": 0,
+      "endFrame": 299,
+      "durationSeconds": 10,
+      "description": "Developer overwhelmed by chaos, sweat on wrist, 47 tabs, error dialogs",
+      "voiceover": "There has to be a faster way.",
+      "elements": [
+        {
+          "type": "background",
+          "style": "dark_particles",
+          "color": "#0A0E27"
+        },
+        {
+          "type": "chaotic_screen",
+          "tabCount": 47,
+          "slackCounter": { "start": 128, "end": 143 },
+          "errorDialogFrames": [120, 180, 210],
+          "animation": "shake_and_pile"
+        },
+        {
+          "type": "sweat_detail",
+          "color": "#00D4FF",
+          "opacity": 0.6,
+          "frameStart": 60
+        },
+        {
+          "type": "smash_cut",
+          "targetFrame": 270,
+          "flashColor": "#000000"
+        },
+        {
+          "type": "cyber_pulse",
+          "color": "#00D4FF",
+          "frameStart": 280,
+          "frameEnd": 299,
+          "direction": "left_to_right"
+        }
+      ]
+    },
+    {
+      "id": "problem",
+      "name": "Scene 2 — Problem",
+      "startFrame": 300,
+      "endFrame": 659,
+      "durationSeconds": 12,
+      "description": "Split screen: slow human hand vs fast brain signal comparison",
+      "voiceover": "The human brain generates an intention in fifty microseconds. Your keyboard responds in three hundred milliseconds. That gap? That's six thousand lost moments every hour.",
+      "elements": [
+        {
+          "type": "split_screen",
+          "dividerX": 0.5,
+          "dividerColor": "#00D4FF",
+          "dividerWidth": 2
+        },
+        {
+          "type": "left_panel",
+          "background": "#F0F0F0",
+          "content": {
+            "label": "Human Hand",
+            "counter": {
+              "prefix": "Reaction: ",
+              "suffix": "ms",
+              "targetValue": 300,
+              "animationFrames": 180
+            },
+            "animation": "slow_click"
+          }
+        },
+        {
+          "type": "right_panel",
+          "background": "#0A0E27",
+          "content": {
+            "label": "Neural Signal",
+            "counter": {
+              "prefix": "Thought: ",
+              "suffix": "ms",
+              "targetValue": 0.05,
+              "decimals": 2,
+              "animationFrames": 30
+            },
+            "animation": "neural_storm",
+            "particleColor": "#00D4FF"
+          }
+        },
+        {
+          "type": "merge_transition",
+          "triggerFrame": 580,
+          "duration": 30
+        },
+        {
+          "type": "super_text",
+          "text": "Your hands are the bottleneck.",
+          "fontSize": 64,
+          "color": "#FFFFFF",
+          "frameStart": 620,
+          "frameEnd": 659,
+          "animation": "burn_in"
+        }
+      ]
+    },
+    {
+      "id": "solution",
+      "name": "Scene 3 — Solution",
+      "startFrame": 660,
+      "endFrame": 1139,
+      "durationSeconds": 16,
+      "description": "NeuralSync headband reveal, neural waves, devices lighting up",
+      "voiceover": "NeuralSync Pro reads your neural intent in under fifty milliseconds. No keyboard. No mouse. No voice commands. You think it. It happens.",
+      "elements": [
+        {
+          "type": "background",
+          "style": "clean_gradient",
+          "colorStart": "#0A0E27",
+          "colorEnd": "#000510"
+        },
+        {
+          "type": "product_model",
+          "name": "NeuralSync Pro Headband",
+          "shape": "curved_band",
+          "color": "#1A1A2E",
+          "accentColor": "#00D4FF",
+          "rotation3D": {
+            "startFrame": 660,
+            "endFrame": 840,
+            "degreesPerFrame": 1.8
+          },
+          "glowPulse": {
+            "color": "#00D4FF",
+            "intensity": 0.6
+          }
+        },
+        {
+          "type": "neural_waves",
+          "origin": "product_center",
+          "waveCount": 6,
+          "color": "#00D4FF",
+          "opacity": 0.4,
+          "expandRadius": 600,
+          "frameStart": 750
+        },
+        {
+          "type": "device_lights",
+          "devices": [
+            { "name": "Smartphone", "lightOnFrame": 840, "icon": "📱", "x": 0.25, "y": 0.5 },
+            { "name": "Laptop", "lightOnFrame": 900, "icon": "💻", "x": 0.75, "y": 0.5 },
+            { "name": "AR Glasses", "lightOnFrame": 960, "icon": "🥽", "x": 0.5, "y": 0.25 },
+            { "name": "Smart Home", "lightOnFrame": 1020, "icon": "🏠", "x": 0.5, "y": 0.75 }
+          ]
+        },
+        {
+          "type": "thought_demo",
+          "events": [
+            { "thought": "COMPILE", "target": "code editor", "frame": 1060 },
+            { "thought": "SEND", "target": "Slack message", "frame": 1100 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "features",
+      "name": "Scene 4 — Features",
+      "startFrame": 1140,
+      "endFrame": 1559,
+      "durationSeconds": 14,
+      "description": "Three feature cards slide in staggered with icons and descriptions",
+      "voiceover": "Fifty milliseconds. Ninety-nine point seven percent accuracy. And built from day one for every human on earth.",
+      "elements": [
+        {
+          "type": "background",
+          "style": "dark_gradient",
+          "colorStart": "#0A0E27",
+          "colorEnd": "#05080F"
+        },
+        {
+          "type": "feature_cards",
+          "layout": "horizontal_trio",
+          "cards": [
+            {
+              "id": "speed",
+              "slideInFrame": 1140,
+              "icon": "⚡",
+              "iconColor": "#00D4FF",
+              "headline": "50ms Response",
+              "body": "Sub-thought latency. Faster than a blink.",
+              "glowColor": "#00D4FF",
+              "glowFrame": 1200
+            },
+            {
+              "id": "precision",
+              "slideInFrame": 1260,
+              "icon": "🎯",
+              "iconColor": "#FFFFFF",
+              "headline": "99.7% Precision",
+              "body": "Intent recognition that knows exactly what you mean.",
+              "glowColor": "#FFFFFF",
+              "glowFrame": 1320
+            },
+            {
+              "id": "access",
+              "slideInFrame": 1380,
+              "icon": "∞",
+              "iconColor": "#00D4FF",
+              "headline": "Universal Access",
+              "body": "Works with any OS. Works with any body.",
+              "glowColor": "#00D4FF",
+              "glowFrame": 1440
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "name": "Scene 5 — Call to Action",
+      "startFrame": 1560,
+      "endFrame": 1799,
+      "durationSeconds": 8,
+      "description": "Logo scales up, tagline reveals letter by letter, URL appears",
+      "voiceover": "The future doesn't wait for your hands.",
+      "elements": [
+        {
+          "type": "background",
+          "style": "deep_space",
+          "colorStart": "#000510",
+          "colorEnd": "#000000",
+          "stars": true,
+          "starCount": 200
+        },
+        {
+          "type": "logo",
+          "text": "NeuralSync Pro",
+          "fontWeight": 700,
+          "color": "#FFFFFF",
+          "scaleAnimation": {
+            "startScale": 0.5,
+            "endScale": 1.2,
+            "startFrame": 1560,
+            "endFrame": 1650
+          },
+          "glowPulse": {
+            "color": "#00D4FF",
+            "minOpacity": 0.3,
+            "maxOpacity": 0.9
+          }
+        },
+        {
+          "type": "typewriter_text",
+          "lines": [
+            {
+              "text": "Think it.",
+              "fontSize": 80,
+              "color": "#FFFFFF",
+              "startFrame": 1650,
+              "msPerChar": 60
+            },
+            {
+              "text": "Do it.",
+              "fontSize": 80,
+              "color": "#00D4FF",
+              "startFrame": 1700,
+              "msPerChar": 60
+            }
+          ]
+        },
+        {
+          "type": "url_badge",
+          "text": "neuralsyncpro.com",
+          "fontSize": 28,
+          "color": "#FFFFFF",
+          "opacity": 0.7,
+          "position": { "x": "center", "y": "90%" },
+          "startFrame": 1750,
+          "animation": "fade_in"
+        }
+      ]
+    }
+  ]
+}
